@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*
+
+# Downloaded source data and intermediate workbooks
+Data1.xlsx
+data1_*.xlsx
+
+# Legacy exploratory analysis and Power BI working files
+/Experiment1.ipynb
+code_energy.py
+append_powerbi_cells.py
+bi_export_sector_eui.csv
+y.pbix
+powerbi_outputs/
+
+# Generated dashboard files: publish only the curated English workbook
+excel_outputs/*
+!excel_outputs/BPS_2024_Energy_GHG_Dashboard_English.xlsx
