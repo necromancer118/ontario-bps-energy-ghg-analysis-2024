@@ -1,5 +1,9 @@
 # Ontario BPS Energy Use and GHG Emissions Analysis (2024)
 
+[![Open the live Streamlit dashboard](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://ontario-bps-energy-ghg-analysis-2024-td8fwyqrqmdgiuvbu4snhu.streamlit.app/)
+
+**Live demo:** [Ontario BPS Energy & Grid Explorer](https://ontario-bps-energy-ghg-analysis-2024-td8fwyqrqmdgiuvbu4snhu.streamlit.app/)
+
 An end-to-end data-quality and portfolio analysis of Ontario's 2024 Broader Public Sector (BPS) energy-use and greenhouse-gas emissions data. Development began in Visual Studio Code with Python and Jupyter Notebook, then gradually evolved into a reproducible Python program that generates the final Excel dashboard. A Streamlit companion adds selected Ontario electricity-system comparisons through June 2026 without changing the BPS reporting-year scope.
 
 The project converts 11,857 facility-level records into a quality-adjusted, management-ready Excel dashboard with KPI cards, sector and property-type comparisons, energy-mix analysis, facility prioritization, and documented validation checks.
