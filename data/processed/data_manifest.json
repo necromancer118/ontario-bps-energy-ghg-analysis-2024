@@ -1,0 +1,194 @@
+{
+  "schema_version": 2,
+  "snapshot_year": 2024,
+  "generated_at_utc": "2026-08-27T15:36:02+00:00",
+  "runtime_network_access": false,
+  "bps": {
+    "source": "excel_outputs/BPS_2024_Energy_GHG_Dashboard_English.xlsx",
+    "sha256": "576c2f0c8a407aab75ddfb939f002dec11903af41ad3b19063ac97617d4ceff0",
+    "rows": 11857,
+    "adjusted_rows": 11856,
+    "adjusted_site_energy_gj": 59879834.6,
+    "adjusted_ghg_tco2e": 1890605.37
+  },
+  "ieso": {
+    "rows": 8784,
+    "monthly_generation_rows": 72,
+    "coverage_start": "2024-01-01T00:00:00",
+    "coverage_end": "2024-12-31T23:00:00",
+    "fuel_types": [
+      "Biofuel",
+      "Gas",
+      "Hydro",
+      "Nuclear",
+      "Solar",
+      "Wind"
+    ],
+    "units": {
+      "demand": "MW",
+      "hourly_generation": "MWh",
+      "monthly_generation": "GWh",
+      "hoep": "CAD/MWh"
+    },
+    "sources": {
+      "demand": {
+        "url": "https://reports-public.ieso.ca/public/Demand/PUB_Demand_2024_v395.csv",
+        "sha256": "aae5bcedb4c666caf5b98d0ef6603b1b9e355f8407e241d796f6763afce7dee1"
+      },
+      "generation": {
+        "url": "https://reports-public.ieso.ca/public/GenOutputbyFuelHourly/PUB_GenOutputbyFuelHourly_2024_v364.xml",
+        "sha256": "16cfd15b7f5b1c01a4d8cb164d138cf7b26a709510af21d579e64f31bef0bd22"
+      },
+      "generation_monthly": {
+        "url": "https://reports-public.ieso.ca/public/GenOutputbyFuelMonthly/PUB_GenOutputbyFuelMonthly_2024_v16.xml",
+        "sha256": "71d8b36ecd9bdc2df6e7de27bdd5109f6fba20d7edc71180bf06da21a7adccb8"
+      },
+      "price": {
+        "url": "https://reports-public.ieso.ca/public/PriceHOEPPredispOR/PUB_PriceHOEPPredispOR_2024_v395.csv",
+        "sha256": "4eca43f20bc0ea2cba74f3be4259cec716a061e84559d15fe97c567d122fddf0"
+      }
+    },
+    "notes": [
+      "Historical 2024 snapshot; the Streamlit app performs no runtime IESO requests.",
+      "HOEP is the legacy 2024 Hourly Ontario Energy Price in CAD/MWh.",
+      "Generator output covers registered IESO-market generators represented in the source report; it is not a complete inventory of embedded generation."
+    ],
+    "comparison": {
+      "years": [
+        2024,
+        2025,
+        2026
+      ],
+      "complete_month_cutoff": "2026-06-30",
+      "matched_period": {
+        "label": "January-June (complete months)",
+        "months": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "year_completeness": {
+        "2024": "full year",
+        "2025": "full year",
+        "2026": "January-June completed calendar months; later raw observations intentionally excluded"
+      },
+      "rows": {
+        "monthly_demand": 30,
+        "monthly_generation": 180,
+        "monthly_price": 30,
+        "matched_period_summary": 3
+      },
+      "files": {
+        "monthly_demand": "data/processed/ieso_demand_monthly_2024_2026.csv.gz",
+        "monthly_generation": "data/processed/ieso_generation_monthly_2024_2026.csv.gz",
+        "monthly_price": "data/processed/ieso_price_monthly_2024_2026.csv.gz",
+        "matched_period_summary": "data/processed/ieso_matched_h1_summary_2024_2026.csv.gz"
+      },
+      "price_regime_boundary": "2025-05-01",
+      "price_comparability_policy": "HOEP retired on 2025-04-30 and OEMP began on 2025-05-01. Use comparability_group to trend prices only within legacy_hoep or renewed_oemp; do not present the two as one unchanged series.",
+      "market_price_regimes": [
+        {
+          "comparability_group": "legacy_hoep",
+          "coverage_end": "2025-04-30",
+          "definition": "Ontario-demand weighted hourly HOEP"
+        },
+        {
+          "comparability_group": "renewed_oemp",
+          "coverage_start": "2025-05-01",
+          "definition": "IESO weighted monthly Ontario Price (OEMP), equal to Day-Ahead Ontario Zonal Price plus LFDA"
+        }
+      ],
+      "derived_metrics": {
+        "non_emitting_generation_share": "Nuclear + Hydro + Wind + Solar divided by all six reported fuel categories; embedded generation is excluded by source scope."
+      },
+      "sources": {
+        "demand_2024": {
+          "url": "https://reports-public.ieso.ca/public/Demand/PUB_Demand_2024_v395.csv",
+          "sha256": "aae5bcedb4c666caf5b98d0ef6603b1b9e355f8407e241d796f6763afce7dee1",
+          "version_pinned": true,
+          "source_created_at_local": "2025-01-31 07:30:15",
+          "raw_coverage_start": "2024-01-01T00:00:00",
+          "raw_coverage_end": "2024-12-31T23:00:00",
+          "raw_missing_hours": 0
+        },
+        "generation_monthly_2024": {
+          "url": "https://reports-public.ieso.ca/public/GenOutputbyFuelMonthly/PUB_GenOutputbyFuelMonthly_2024_v16.xml",
+          "sha256": "71d8b36ecd9bdc2df6e7de27bdd5109f6fba20d7edc71180bf06da21a7adccb8",
+          "version_pinned": true,
+          "source_created_at_local": "2025-01-29T06:31:51",
+          "raw_coverage_start": "2024-01-01",
+          "raw_coverage_end": "2024-12-31"
+        },
+        "legacy_price_2024": {
+          "url": "https://reports-public.ieso.ca/public/PriceHOEPPredispOR/PUB_PriceHOEPPredispOR_2024_v395.csv",
+          "sha256": "4eca43f20bc0ea2cba74f3be4259cec716a061e84559d15fe97c567d122fddf0",
+          "version_pinned": true,
+          "source_created_at_local": "2025-01-31 08:02:20",
+          "raw_coverage_start": "2024-01-01T00:00:00",
+          "raw_coverage_end": "2024-12-31T23:00:00"
+        },
+        "demand_2025": {
+          "url": "https://reports-public.ieso.ca/public/Demand/PUB_Demand_2025_v396.csv",
+          "sha256": "24d5dfabd8854b35acee4af186143d1835d7516c6e82f7ab8ae2797453d4d488",
+          "version_pinned": true,
+          "source_created_at_local": "2026-01-31 07:30:13",
+          "raw_coverage_start": "2025-01-01T00:00:00",
+          "raw_coverage_end": "2025-12-31T23:00:00",
+          "raw_missing_hours": 1
+        },
+        "demand_2026": {
+          "url": "https://reports-public.ieso.ca/public/Demand/PUB_Demand_2026_v238.csv",
+          "sha256": "2f56622da76ae1ad52608b84f4f3ac710507ae9869b5bfdf09f962b66e544994",
+          "version_pinned": true,
+          "source_created_at_local": "2026-08-27 07:30:10",
+          "raw_coverage_start": "2026-01-01T00:00:00",
+          "raw_coverage_end": "2026-08-27T00:00:00",
+          "raw_missing_hours": 0
+        },
+        "generation_monthly_2025": {
+          "url": "https://reports-public.ieso.ca/public/GenOutputbyFuelMonthly/PUB_GenOutputbyFuelMonthly_2025_v14.xml",
+          "sha256": "b37c28891d40b31bc5ca9b5c4b8eabc711ef7373e5cf0b687b0b14fe4916e576",
+          "version_pinned": true,
+          "source_created_at_local": "2026-01-29T06:32:11",
+          "raw_coverage_start": "2025-01-01",
+          "raw_coverage_end": "2025-12-31"
+        },
+        "generation_monthly_2026": {
+          "url": "https://reports-public.ieso.ca/public/GenOutputbyFuelMonthly/PUB_GenOutputbyFuelMonthly_2026_v6.xml",
+          "sha256": "813a5a78667f317a6f9d7dab1797e8be5faf29f6f2fbce81037a22d6a373a56d",
+          "version_pinned": true,
+          "source_created_at_local": "2026-07-29T06:31:05",
+          "raw_coverage_start": "2026-01-01",
+          "raw_coverage_end": "2026-06-30"
+        },
+        "legacy_price_2025": {
+          "url": "https://reports-public.ieso.ca/public/PriceHOEPPredispOR/PUB_PriceHOEPPredispOR_2025_v119.csv",
+          "sha256": "27004c1feff18e169643d69898b4460d8cea97937611530d82e8e0d0694681cb",
+          "version_pinned": true,
+          "source_created_at_local": "2025-05-01 08:00:15",
+          "raw_coverage_start": "2025-01-01T00:00:00",
+          "raw_coverage_end": "2025-04-30T23:00:00"
+        },
+        "oemp_weighted_monthly": {
+          "url": "https://www.ieso.ca/power-data/Price-Overview/Ontario-Market-Prices",
+          "sha256": "7f22d6fe91e71c09bb5badbaa9b69d654c4abe4b7c03422b83aaa147fa1d5a2e",
+          "version_pinned": false,
+          "raw_coverage_start": "2025-05-01",
+          "raw_coverage_end": "2026-07-31",
+          "captured_at_utc": "2026-08-27T15:36:02+00:00"
+        }
+      },
+      "notes": [
+        "All comparison CSVs are committed snapshots; the Streamlit runtime makes no IESO requests.",
+        "2026 demand source contains later observations, but comparison output is deliberately capped at the latest month also complete in the monthly fuel report.",
+        "The official 2025 hourly demand archive omits HE1 on 2025-05-01; it is not imputed. Monthly and H1 rows expose missing_hours and coverage_ratio so the 743/744-hour May coverage is visible.",
+        "Generator Output by Fuel Type Monthly covers transmission-connected generation and excludes embedded generation.",
+        "The OEMP page is maintained rather than versioned; its exact captured bytes are identified by SHA-256 and capture timestamp."
+      ]
+    }
+  }
+}

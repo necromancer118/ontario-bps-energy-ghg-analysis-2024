@@ -10,6 +10,8 @@ __pycache__/
 .venv/
 venv/
 env/
+.pip-cache/
+.tmp/
 
 # Jupyter
 .ipynb_checkpoints/

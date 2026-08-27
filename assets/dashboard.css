@@ -1,0 +1,477 @@
+/*
+ * Ontario Energy dashboard presentation layer.
+ * Restrained low-carbon palette, clear data hierarchy, and motion-safe polish.
+ */
+
+:root {
+  color-scheme: light;
+  --eco-ink: #17372d;
+  --eco-copy: #3f5b51;
+  --eco-muted: #667b73;
+  --eco-primary: #176b4b;
+  --eco-primary-strong: #11563c;
+  --eco-accent: #61a98a;
+  --eco-wash: #edf6f1;
+  --eco-canvas: #f7faf8;
+  --eco-surface: #ffffff;
+  --eco-line: #d5e4dc;
+  --eco-line-strong: #bdd6ca;
+  --eco-focus: #a46518;
+  --eco-shadow: 0 6px 20px rgba(24, 63, 49, 0.055);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body,
+.stApp {
+  font-family: Inter, Aptos, "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.stApp {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(97, 169, 138, 0.075), transparent 25rem),
+    linear-gradient(180deg, #fafcfb 0%, var(--eco-canvas) 100%);
+  color: var(--eco-ink);
+}
+
+header[data-testid="stHeader"] {
+  border-bottom: 1px solid rgba(213, 228, 220, 0.72);
+  background: rgba(250, 252, 251, 0.88);
+  backdrop-filter: blur(10px);
+}
+
+.block-container {
+  max-width: 1380px;
+  padding-top: 1.65rem;
+  padding-bottom: 4rem;
+}
+
+section[data-testid="stSidebar"] {
+  border-right: 1px solid var(--eco-line);
+  background: #f2f7f4;
+}
+
+section[data-testid="stSidebar"] .block-container {
+  padding-top: 1.35rem;
+}
+
+section[data-testid="stSidebar"] hr {
+  border-color: var(--eco-line);
+}
+
+.eco-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  margin-bottom: 1rem;
+}
+
+.eco-brand-mark {
+  display: grid;
+  width: 2.3rem;
+  height: 2.3rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 0.7rem;
+  color: #ffffff;
+  background: var(--eco-primary);
+  box-shadow: 0 4px 12px rgba(17, 86, 60, 0.16);
+  font-size: 1.05rem;
+}
+
+.eco-brand-copy strong,
+.eco-brand-copy span {
+  display: block;
+}
+
+.eco-brand-copy strong {
+  color: var(--eco-ink);
+  font-size: 0.98rem;
+  letter-spacing: -0.01em;
+}
+
+.eco-brand-copy span {
+  margin-top: 0.08rem;
+  color: var(--eco-muted);
+  font-size: 0.75rem;
+}
+
+.eco-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.45rem, 3vw, 2.35rem);
+  margin-bottom: 1.35rem;
+  border: 1px solid var(--eco-line-strong);
+  border-radius: 1rem;
+  background: linear-gradient(120deg, #eaf5ef 0%, #f9fcfa 68%, #f0f7f3 100%);
+  box-shadow: var(--eco-shadow);
+}
+
+/* A quiet leaf/contour outline: ecological context without decorative clutter. */
+.eco-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: min(24rem, 46%);
+  height: 3px;
+  background: linear-gradient(90deg, var(--eco-primary), var(--eco-accent), transparent);
+}
+
+.eco-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 3.25rem;
+  top: 50%;
+  width: 8.5rem;
+  height: 6.2rem;
+  border: 1px solid rgba(23, 107, 75, 0.12);
+  border-radius: 75% 25% 72% 28%;
+  transform: translateY(-48%) rotate(-12deg);
+  box-shadow:
+    0 0 0 16px rgba(23, 107, 75, 0.025),
+    0 0 0 32px rgba(23, 107, 75, 0.018);
+}
+
+.eco-eyebrow {
+  margin: 0 0 0.55rem;
+  color: var(--eco-primary);
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.eco-hero h1 {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin: 0;
+  color: var(--eco-ink);
+  font-size: clamp(2rem, 5vw, 3.35rem);
+  line-height: 1.06;
+  letter-spacing: -0.042em;
+}
+
+.eco-hero p {
+  position: relative;
+  z-index: 1;
+  max-width: 790px;
+  margin: 0.9rem 0 1rem;
+  color: var(--eco-copy);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.eco-badge {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.4rem 0.72rem;
+  border: 1px solid var(--eco-line-strong);
+  border-radius: 999px;
+  color: var(--eco-primary-strong);
+  background: rgba(255, 255, 255, 0.78);
+  font-size: 0.77rem;
+  font-weight: 680;
+}
+
+.eco-badge-dot {
+  width: 0.46rem;
+  height: 0.46rem;
+  border-radius: 50%;
+  background: var(--eco-primary);
+  box-shadow: 0 0 0 3px rgba(23, 107, 75, 0.12);
+}
+
+.eco-section {
+  margin: 1.65rem 0 0.85rem;
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--eco-accent);
+}
+
+.eco-section h2 {
+  margin: 0;
+  color: var(--eco-ink);
+  font-size: 1.34rem;
+  line-height: 1.25;
+  letter-spacing: -0.018em;
+}
+
+.eco-section p {
+  max-width: 880px;
+  margin: 0.33rem 0 0;
+  color: var(--eco-muted);
+  line-height: 1.5;
+}
+
+div[data-testid="stMetric"] {
+  min-height: 7.75rem;
+  padding: 1rem 1rem 0.88rem;
+  border: 1px solid var(--eco-line);
+  border-top: 2px solid #7db69e;
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 3px 14px rgba(24, 63, 49, 0.045);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+div[data-testid="stMetric"]:hover {
+  border-color: var(--eco-line-strong);
+  box-shadow: 0 7px 20px rgba(24, 63, 49, 0.075);
+  transform: translateY(-1px);
+}
+
+div[data-testid="stMetricLabel"] p {
+  overflow: visible;
+  color: var(--eco-muted);
+  font-weight: 600;
+  white-space: normal;
+}
+
+div[data-testid="stMetricValue"] {
+  color: var(--eco-ink);
+  letter-spacing: -0.025em;
+}
+
+div[data-testid="stPlotlyChart"],
+div[data-testid="stDataFrame"] {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--eco-line);
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 3px 14px rgba(24, 63, 49, 0.04);
+}
+
+div[data-testid="stPlotlyChart"] {
+  padding: 0.35rem;
+}
+
+/* Keep Plotly controls discoverable while reducing their resting visual weight. */
+div[data-testid="stPlotlyChart"] .modebar {
+  opacity: 0.35;
+  transition: opacity 150ms ease;
+}
+
+div[data-testid="stPlotlyChart"]:hover .modebar,
+div[data-testid="stPlotlyChart"] .modebar:focus-within {
+  opacity: 0.92;
+}
+
+div[data-testid="stTabs"] [role="tablist"] {
+  gap: 0.2rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.22rem;
+  overflow-x: auto;
+  border: 1px solid var(--eco-line);
+  border-radius: 0.72rem;
+  background: var(--eco-wash);
+  scrollbar-width: thin;
+}
+
+div[data-testid="stTabs"] button[role="tab"] {
+  min-height: 2.25rem;
+  padding: 0.35rem 0.82rem;
+  border-radius: 0.52rem;
+  color: var(--eco-copy);
+  font-weight: 620;
+  transition: color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
+  color: var(--eco-primary-strong);
+  background: #ffffff;
+  box-shadow: 0 1px 5px rgba(24, 63, 49, 0.09);
+}
+
+div[data-testid="stTabs"] [data-baseweb="tab-highlight"] {
+  display: none;
+}
+
+.eco-note {
+  padding: 0.88rem 1rem;
+  border: 1px solid #d2e5dc;
+  border-left: 3px solid var(--eco-primary);
+  border-radius: 0.65rem;
+  color: var(--eco-copy);
+  background: var(--eco-wash);
+  line-height: 1.55;
+}
+
+.eco-source-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.eco-source-card {
+  padding: 1rem;
+  border: 1px solid var(--eco-line);
+  border-radius: 0.72rem;
+  background: rgba(255, 255, 255, 0.93);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.eco-source-card:hover {
+  border-color: var(--eco-line-strong);
+  box-shadow: 0 4px 14px rgba(24, 63, 49, 0.055);
+}
+
+.eco-source-card strong,
+.eco-source-card span {
+  display: block;
+}
+
+.eco-source-card strong {
+  color: var(--eco-ink);
+}
+
+.eco-source-card span {
+  margin-top: 0.25rem;
+  color: var(--eco-muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+a {
+  color: var(--eco-primary);
+  text-underline-offset: 0.16em;
+}
+
+a:hover {
+  color: var(--eco-primary-strong);
+}
+
+.stButton > button,
+.stDownloadButton > button,
+div[data-testid="stFormSubmitButton"] > button {
+  border-color: var(--eco-primary);
+  border-radius: 0.62rem;
+  color: #ffffff;
+  background: var(--eco-primary);
+  font-weight: 650;
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease,
+    transform 140ms ease;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover,
+div[data-testid="stFormSubmitButton"] > button:hover {
+  border-color: var(--eco-primary-strong);
+  color: #ffffff;
+  background: var(--eco-primary-strong);
+  box-shadow: 0 4px 12px rgba(17, 86, 60, 0.16);
+  transform: translateY(-1px);
+}
+
+div[data-baseweb="select"] > div,
+div[data-baseweb="input"] > div,
+div[data-baseweb="base-input"] {
+  border-color: var(--eco-line-strong);
+  border-radius: 0.58rem;
+  background-color: #ffffff;
+}
+
+div[data-baseweb="select"]:focus-within > div,
+div[data-baseweb="input"]:focus-within > div,
+div[data-baseweb="base-input"]:focus-within {
+  border-color: var(--eco-primary);
+  box-shadow: 0 0 0 2px rgba(23, 107, 75, 0.15);
+}
+
+button:focus-visible,
+a:focus-visible,
+[role="tab"]:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(164, 101, 24, 0.62) !important;
+  outline-offset: 2px;
+}
+
+@keyframes eco-rise {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .eco-hero {
+    animation: eco-rise 300ms ease-out both;
+  }
+}
+
+@media (max-width: 700px) {
+  .block-container {
+    padding: 0.9rem 0.82rem 3rem;
+  }
+
+  .eco-hero {
+    padding: 1.2rem;
+    border-radius: 0.82rem;
+  }
+
+  .eco-hero::after {
+    display: none;
+  }
+
+  .eco-hero h1 {
+    font-size: clamp(1.85rem, 10vw, 2.45rem);
+    letter-spacing: -0.03em;
+  }
+
+  .eco-section {
+    margin-top: 1.35rem;
+  }
+
+  div[data-testid="stMetric"] {
+    min-height: 6.8rem;
+  }
+
+  div[data-testid="stPlotlyChart"] {
+    padding: 0.12rem;
+  }
+
+  div[data-testid="stTabs"] [role="tablist"] {
+    width: 100%;
+  }
+
+  div[data-testid="stTabs"] button[role="tab"] {
+    flex: 1 0 auto;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1050px) {
+  div[data-testid="stMetricValue"] {
+    font-size: 1.48rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
